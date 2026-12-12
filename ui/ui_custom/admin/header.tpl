@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="{$app_url}/ui/ui/summernote/summernote.min.css" />
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/phpnuxbill.css?2025.2.4" />
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/7.css" />
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/theme.css?v=2026.12.12c" />
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/theme.css?v=2026.12.12d" />
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/custom.css?v=1" />
     <script src="{$app_url}/ui/ui_custom/styles/ui.js?v=2026.12.12" defer></script>
 

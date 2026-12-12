@@ -613,6 +613,18 @@ body.modern-skin-dark .main-header .user-menu .user-footer .btn {
     body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a {
         padding: 0 10px 0 8px;
     }
+
+    /* Single-row 50px header on mobile (logo hidden above): AdminLTE's
+       mobile sidebar offset assumes logo+navbar = 100px, which pushed
+       sidebar nav links ~50px too far down. Bootstrap's mobile
+       .navbar-nav margin (7.5px) likewise pushed header links down. */
+    body.modern-skin-dark .main-sidebar {
+        padding-top: 50px;
+    }
+
+    body.modern-skin-dark .main-header .navbar-nav {
+        margin: 0;
+    }
 }
 
 /* --------------------------------------------------------------------------
