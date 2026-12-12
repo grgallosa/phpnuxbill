@@ -317,7 +317,18 @@ body.modern-skin-dark .main-header .sidebar-toggle {
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
+    color: var(--text-2);
+    background: transparent;
     line-height: 1;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:hover,
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:focus-visible,
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:active {
+    border-color: var(--border);
+    background: var(--hover);
+    color: var(--text);
 }
 
 /* Align the right edge (user menu) with the same 24px page gutter. */
@@ -326,8 +337,8 @@ body.modern-skin-dark .main-header .navbar-custom-menu > .navbar-nav > li.user-m
 }
 
 body.modern-skin-dark .main-header .sidebar-toggle [data-lucide] {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
     stroke-width: 1.8;
 }
 
@@ -335,8 +346,15 @@ body.modern-skin-dark .main-header .nux-header-search {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
+    align-self: center;
     width: 36px;
+    /* A legacy rule sets min-height:100% on navbar buttons, stretching this
+       one to the full 50px header row (visible as a whole-height hover).
+       Pin it to the same 36px box as the other header controls. */
     height: 36px;
+    min-height: 36px !important;
+    max-height: 36px;
     margin: 7px 0;
     padding: 0;
     border: 1px solid transparent;
@@ -348,10 +366,28 @@ body.modern-skin-dark .main-header .nux-header-search {
 }
 
 body.modern-skin-dark .main-header .nux-header-search:hover,
+body.modern-skin-dark .main-header .nux-header-search:focus,
 body.modern-skin-dark .main-header .nux-header-search:focus-visible {
     border-color: var(--border);
     color: var(--text);
     background: var(--hover);
+}
+
+/* Dark mode: never let a light fill show through on the search button in
+   any state (legacy sheets paint button/hover backgrounds light). */
+body.modern-skin-dark.dark-mode .main-header .nux-header-search {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+body.modern-skin-dark.dark-mode .main-header .nux-header-search:hover,
+body.modern-skin-dark.dark-mode .main-header .nux-header-search:focus,
+body.modern-skin-dark.dark-mode .main-header .nux-header-search:focus-visible,
+body.modern-skin-dark.dark-mode .main-header .nux-header-search:active {
+    background: var(--hover) !important;
+    background-image: none !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
 }
 
 body.modern-skin-dark .main-header .nux-header-search [data-lucide] {
@@ -398,6 +434,22 @@ body.modern-skin-dark .nux-search-dialog .form-control {
     color: var(--text);
 }
 
+/* Legacy sheets paint EVERY focused input white (AdminLTE:
+   `input:not(#filterNavigateMenu):focus { background-color:#fff !important }`,
+   ID-level specificity). Scope by ID so the search input stays on the dark
+   token surface in dark mode (and on --bg in light mode) when active. */
+body.modern-skin-dark .nux-search-dialog #searchTerm.form-control,
+body.modern-skin-dark .nux-search-dialog #searchTerm.form-control:focus {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+body.modern-skin-dark .nux-search-dialog #searchTerm.form-control:focus {
+    border-color: var(--blue) !important;
+    box-shadow: 0 0 0 3px var(--blue-ring) !important;
+    outline: none;
+}
+
 body.modern-skin-dark .nux-search-results {
     max-height: min(45vh, 320px);
     overflow-y: auto;
@@ -430,38 +482,103 @@ body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > l
     padding: 0 7px;
 }
 
+/* Dark-mode toggle: same ghost icon-button treatment as the search and
+   sidebar-toggle buttons (36px, transparent until hover) so all header
+   controls share one design language. */
 body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
+    /* Very small gap from the neighbouring search/profile controls. */
+    margin: 7px 4px;
     padding: 0;
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    background: var(--surface);
+    background: transparent;
+    color: var(--text-2);
+    line-height: 1;
     transition: background-color .12s ease, border-color .12s ease, color .12s ease;
 }
 
+/* !important needed: the legacy AdminLTE skin paints navbar-custom-menu
+   links #3d4e68 on hover/focus/active/visited with !important. */
 body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:hover,
-body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:focus {
-    border-color: var(--border-strong);
-    background: var(--hover);
-    color: var(--text);
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:focus,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:active {
+    border-color: var(--border) !important;
+    background: var(--hover) !important;
+    background-image: none !important;
+    color: var(--text) !important;
 }
 
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container .lucide,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container .toggle-icon .lucide {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+    opacity: 1;
+}
+
+/* Shared header icon-button states: sidebar toggle, search, and dark-mode
+   toggle are indistinguishable in colour (rest: --text-2 on transparent;
+   hover/focus/active: --text on --hover with --border), in both modes.
+   !important matches the legacy skin rules that paint navbar links. */
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:hover,
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:focus,
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:focus-visible,
+body.modern-skin-dark .main-header .navbar .sidebar-toggle:active,
+body.modern-skin-dark .main-header .nux-header-search:hover,
+body.modern-skin-dark .main-header .nux-header-search:focus,
+body.modern-skin-dark .main-header .nux-header-search:focus-visible,
+body.modern-skin-dark .main-header .nux-header-search:active,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:hover,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:focus,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:focus-visible,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container:active {
+    background: var(--hover) !important;
+    background-image: none !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+/* Profile trigger: same 36px ghost-box treatment as search/toggle, with
+   the circular avatar inside (shadcn Avatar-in-ghost-button pattern). */
 body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 50px;
-    padding: 0 4px 0 10px;
+    height: 36px;
+    min-height: 36px !important;
+    max-height: 36px;
+    margin: 7px 0;
+    padding: 0 10px 0 4px;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-2);
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a:hover,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a:focus-visible,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu.open > a {
+    border-color: var(--border) !important;
+    background: var(--hover) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a:hover > span,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu.open > a > span {
+    color: var(--text) !important;
 }
 
 body.modern-skin-dark .main-header .user-menu > a .user-image {
-    width: 30px;
-    height: 30px;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
     margin: 0;
     object-fit: cover;
 }
@@ -480,8 +597,8 @@ body.modern-skin-dark .main-header .user-menu > a::after {
     width: 6px;
     height: 6px;
     margin-left: 1px;
-    border-right: 1.5px solid var(--text-3);
-    border-bottom: 1.5px solid var(--text-3);
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translateY(-2px);
 }
 
@@ -489,75 +606,155 @@ body.modern-skin-dark .main-header .user-menu.open > a::after {
     transform: rotate(225deg) translate(-1px, -1px);
 }
 
-body.modern-skin-dark .main-header .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
-    min-width: 240px;
-    margin-top: 2px;
+/* The legacy AdminLTE skin darkens the whole page behind this dropdown
+   (ul.dropdown-menu:before, fixed rgba(0,0,0,.7) overlay), which made the
+   menu items sit on a muddy dark wash instead of the menu surface.
+   Our dropdown is a solid token surface — no backdrop overlay. */
+body.modern-skin-dark .main-header .user-menu > .dropdown-menu::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Full-path selector: the legacy skin zeroes this radius via
+   `li ul:not(.menu)` at higher specificity than a plain child selector. */
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > .dropdown-menu {
+    width: 232px;
+    min-width: 232px;
+    margin-top: 6px;
     padding: 6px;
     overflow: hidden;
     border: 1px solid var(--border) !important;
-    border-radius: var(--radius);
+    border-radius: var(--radius) !important;
     background: var(--surface) !important;
     background-image: none !important;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md) !important;
 }
 
+/* Identity header: compact avatar + name/role row (shadcn account header),
+   no banner image. */
 body.modern-skin-dark .main-header .user-menu .user-header {
-    min-height: 100px;
-    padding: 14px;
-    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px;
+    border-radius: var(--radius-sm);
     background: var(--surface-2) !important;
     background-image: none !important;
+    text-align: left;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-header p {
-    margin-top: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
     color: var(--text) !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-header p small {
+    display: block;
+    margin-top: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--text-3) !important;
+    font-size: 11.5px;
+    font-weight: 400;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-header .img-circle {
-    width: 56px;
-    height: 56px;
-    border: 2px solid var(--surface);
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
 }
 
+/* Menu items: stacked full-width rows, icon + label, hover accent
+   (shadcn DropdownMenuItem pattern). */
 body.modern-skin-dark .main-header .user-menu .user-body {
-    padding: 10px 6px;
+    padding: 4px 0 0;
 }
 
-body.modern-skin-dark .main-header .user-menu .user-body a {
-    display: inline-flex;
+body.modern-skin-dark .main-header .user-menu .user-body .row {
+    display: block;
+    margin: 0;
+}
+
+body.modern-skin-dark .main-header .user-menu .user-body .row > div {
+    float: none;
+    width: 100%;
+    padding: 0;
+}
+
+/* Full-path selector + !important: the legacy AdminLTE skin paints these
+   links white (!important) for its dark skins. */
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu .user-body a {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 6px 4px;
-    border-radius: 5px;
-    font-size: 11.5px;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: var(--radius-sm);
+    background-color: transparent !important;
+    color: var(--text-2) !important;
+    font-size: 13px;
+    font-weight: 450;
+    text-align: left;
 }
 
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu .user-body a:hover,
+body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu .user-body a:focus {
+    background: var(--hover) !important;
+    color: var(--text) !important;
+}
+
+/* Sign-out row, separated like shadcn's separator + final item. */
 body.modern-skin-dark .main-header .user-menu .user-footer {
-    padding: 8px 6px 2px;
-    background: transparent;
+    margin-top: 4px;
+    padding: 6px 0 0;
+    border-top: 1px solid var(--border);
+    /* Legacy dark-mode sheets paint this strip navy (#1a202c); the logout
+       row must sit on the dropdown surface like every other menu item. */
+    background: transparent !important;
+    background-image: none !important;
+}
+
+body.modern-skin-dark .main-header .user-menu .user-footer .pull-right {
+    float: none !important;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-footer .btn-default {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 8px;
+    width: 100% !important;
+    min-height: 0;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
     color: var(--text-2);
-    background: var(--surface);
-    border-color: var(--border);
+    font-size: 13px;
+    font-weight: 450;
+    text-align: left;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-footer .btn-default:hover,
 body.modern-skin-dark .main-header .user-menu .user-footer .btn-default:focus {
-    color: var(--text);
-    background: var(--hover);
-    border-color: var(--border-strong);
+    border-color: transparent !important;
+    color: var(--text) !important;
+    background: var(--hover) !important;
 }
 
 body.modern-skin-dark .main-header .user-menu .user-footer .btn {
-    min-height: 30px;
+    min-height: 0;
 }
 
 @media (max-width: 767px) {
@@ -611,7 +808,12 @@ body.modern-skin-dark .main-header .user-menu .user-footer .btn {
     }
 
     body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li.user-menu > a {
-        padding: 0 10px 0 8px;
+        padding: 0 4px;
+    }
+
+    /* Very very small gap between header controls on mobile. */
+    body.modern-skin-dark .main-header .navbar .navbar-custom-menu > .navbar-nav > li > .toggle-container {
+        margin: 7px 2px;
     }
 
     /* Single-row 50px header on mobile (logo hidden above): AdminLTE's
@@ -693,9 +895,9 @@ body.modern-skin-dark .sidebar-menu > li.header {
     padding: 16px 18px 6px;
 }
 
-/* active: full path so it beats the legacy #2e298e rule */
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a {
+/* active: full path so it beats the legacy #2e298e rule. Only the current
+   section (li.active, rendered by the server) gets the active treatment. */
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a {
     background: var(--blue-soft);
     color: var(--blue);
     border-radius: var(--radius-sm);
@@ -704,14 +906,26 @@ body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a {
     box-shadow: inset 2px 0 0 var(--blue);
 }
 
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a > i,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a > i {
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a > i {
     color: var(--blue);
 }
 
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a:hover {
     background: var(--blue-soft);
     color: var(--blue);
+}
+
+/* open != active: an expanded dropdown that is not the current section
+   (li.menu-open without li.active) must not look like a second active item
+   next to the current entry. Neutral emphasis only; the chevron rotation
+   comes from AdminLTE's own menu-open rules. */
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a {
+    color: var(--text);
+    font-weight: 550;
+}
+
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a > i {
+    color: var(--text-2);
 }
 
 /* treeview submenu */
@@ -1557,6 +1771,297 @@ body.modern-skin-dark .btn-link:hover {
     text-underline-offset: 2px;
 }
 
+/* Paired form actions (primary + secondary side by side), used on the
+   account pages so Edit/Save and Cancel share one button treatment. */
+body.modern-skin-dark .nux-form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+body.modern-skin-dark .nux-form-actions > .btn {
+    flex: 1 1 0;
+}
+
+/* Primary action gets the filled token-blue treatment; secondary stays
+   surface/bordered. Both sit on the same transparent card footer. */
+body.modern-skin-dark .nux-form-actions > .btn-primary {
+    background: var(--blue) !important;
+    border-color: var(--blue) !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+body.modern-skin-dark .nux-form-actions > .btn-primary:hover,
+body.modern-skin-dark .nux-form-actions > .btn-primary:focus {
+    background: var(--blue-hover) !important;
+    border-color: var(--blue-hover) !important;
+    color: #fff !important;
+}
+
+/* Account card footer: transparent so the action buttons sit directly on
+   the panel surface instead of a differently-shaded strip. */
+body.modern-skin-dark .panel-footer.nux-card-footer {
+    background: transparent;
+    border-top: 1px solid var(--border);
+}
+
+/* Account profile card header: centered avatar, name + role badge, subtitle,
+   and a bordered 3-column stats strip (My Account pages). */
+body.modern-skin-dark .nux-profile-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 16px 2px;
+    text-align: center;
+}
+
+body.modern-skin-dark .nux-profile-avatar {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+/* Clickable avatar upload: camera badge + hover overlay cue, hidden but
+   keyboard-focusable file input (focus ring lands on the avatar). */
+body.modern-skin-dark .nux-avatar-upload {
+    position: relative;
+    display: inline-block;
+    border-radius: 50%;
+    line-height: 0;
+    cursor: pointer;
+}
+
+body.modern-skin-dark .nux-avatar-upload:focus-within {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+body.modern-skin-dark .nux-avatar-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 50%;
+    background: rgba(24, 24, 27, .55);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+}
+
+body.modern-skin-dark .nux-avatar-upload:hover .nux-avatar-overlay,
+body.modern-skin-dark .nux-avatar-upload:focus-within .nux-avatar-overlay {
+    opacity: 1;
+}
+
+body.modern-skin-dark .nux-avatar-overlay .lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
+body.modern-skin-dark .nux-avatar-badge {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+}
+
+body.modern-skin-dark .nux-avatar-badge .lucide {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+}
+
+body.modern-skin-dark .nux-avatar-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    clip-path: inset(50%);
+}
+
+body.modern-skin-dark .nux-avatar-options {
+    margin-top: -2px;
+    color: var(--text-3);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+body.modern-skin-dark .nux-avatar-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--text-3);
+    font-weight: 400;
+    cursor: pointer;
+}
+
+body.modern-skin-dark .nux-avatar-options a {
+    color: var(--text-3);
+}
+
+body.modern-skin-dark .nux-avatar-options a:hover {
+    color: var(--danger);
+}
+
+body.modern-skin-dark .nux-profile-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+body.modern-skin-dark .nux-profile-badge {
+    padding: 1px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+body.modern-skin-dark .nux-profile-sub {
+    margin-top: -6px;
+    color: var(--text-3);
+    font-size: 12.5px;
+}
+
+body.modern-skin-dark .nux-profile-stats {
+    display: flex;
+    margin: 16px 0 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+}
+
+body.modern-skin-dark .nux-profile-stats > div {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+body.modern-skin-dark .nux-profile-stats > div + div {
+    border-left: 1px solid var(--border);
+}
+
+body.modern-skin-dark .nux-profile-stats strong {
+    display: block;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.modern-skin-dark .nux-profile-stats span {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-3);
+    font-size: 11.5px;
+}
+
+/* Inline identity meta row (icon + value items, wraps when narrow). */
+body.modern-skin-dark .nux-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 16px 0 18px;
+}
+
+body.modern-skin-dark .nux-profile-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+body.modern-skin-dark .nux-profile-meta .lucide {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.8;
+    color: var(--text-3);
+}
+
+body.modern-skin-dark .nux-profile-contacts .list-group-item {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text-2);
+}
+
+body.modern-skin-dark .nux-profile-contacts .list-group-item b {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-weight: 500;
+}
+
+body.modern-skin-dark .nux-profile-contacts .list-group-item b .lucide {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.8;
+    color: var(--text-3);
+}
+
+body.modern-skin-dark .nux-profile-contacts .list-group-item .pull-right {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Stacked account forms: labels left-aligned above full-width inputs. */
+body.modern-skin-dark .nux-stack-form .control-label {
+    text-align: left;
+}
+
+/* Section divider inside a unified account form (Profile / Credentials). */
+body.modern-skin-dark .nux-form-section {
+    margin: 22px 0 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .02em;
+}
+
 body.modern-skin-dark .btn-flat {
     border-radius: var(--radius-sm);
 }
@@ -2355,9 +2860,7 @@ body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:hover > a > .pul
 }
 
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a > span,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a > span {
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a > span {
     color: var(--blue);
 }
 
@@ -3593,8 +4096,8 @@ body.modern-skin-dark.dark-mode .toggle-container .toggle-icon {
    hide the glyph and draw a neutral icon that follows .dark-mode */
 body.modern-skin-dark i.toggle-icon#toggleIcon {
     display: inline-block;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     font-size: 0;
     line-height: 0;
     vertical-align: middle;
@@ -3604,8 +4107,8 @@ body.modern-skin-dark i.toggle-icon#toggleIcon {
 body.modern-skin-dark i.toggle-icon#toggleIcon::before {
     content: "";
     display: block;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     background: var(--text-2);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -4855,12 +5358,13 @@ body.modern-skin-dark #formpages .panel-footer > .btn-block {
 }
 
 /* --------------------------------------------------------------------------
-   20q. Sidebar hover states — keep hover quiet, active state distinct
+   20q. Sidebar hover states — neutral hover background, blue hover text,
+   active state distinct (blue-soft background + inset bar)
    -------------------------------------------------------------------------- */
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not(.menu-open) > a:hover,
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not(.menu-open) > a:focus {
     background: var(--hover) !important;
-    color: var(--text) !important;
+    color: var(--blue) !important;
     box-shadow: none;
 }
 
@@ -4873,12 +5377,25 @@ body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not(.menu-open) > a:focus > span,
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not(.menu-open) > a:hover .pull-right-container > i,
 body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li:not(.active):not(.menu-open) > a:focus .pull-right-container > i {
-    color: var(--text) !important;
+    color: var(--blue) !important;
 }
 
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a:hover,
-body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open > a:hover {
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.active > a:hover {
     background: var(--blue-soft) !important;
+    color: var(--blue) !important;
+}
+
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:hover,
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:focus {
+    background: var(--hover) !important;
+    color: var(--blue) !important;
+    box-shadow: none;
+}
+
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:hover > span,
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:focus > span,
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:hover .pull-right-container > i,
+body.modern-skin-dark .main-sidebar .sidebar .sidebar-menu > li.menu-open:not(.active) > a:focus .pull-right-container > i {
     color: var(--blue) !important;
 }
 

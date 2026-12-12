@@ -6,43 +6,41 @@
         {if $d['user_type'] == "Sales"}<div class="col-sm-6 col-md-6">{else}<div class="col-md-6 col-md-offset-3">{/if}
                 <div
                     class="panel panel-{if $d['status'] != 'Active'}danger{else}primary{/if} panel-hovered panel-stacked mb30">
-                    <div class="panel-heading">{$d['fullname']}</div>
                     <div class="panel-body">
-                        <center>
+                        <div class="nux-profile-head">
                             <a href="{$app_url}/{$UPLOAD_PATH}{$d['photo']}" target="foto">
-                                <img src="{$app_url}/{$UPLOAD_PATH}{$d['photo']}.thumb.jpg" width="200"
-                                    onerror="this.src='{$app_url}/{$UPLOAD_PATH}/admin.default.png'" class="img-circle img-responsive" alt="Foto">
+                                <img src="{$app_url}/{$UPLOAD_PATH}{$d['photo']}.thumb.jpg"
+                                    onerror="this.src='{$app_url}/{$UPLOAD_PATH}/admin.default.png'" class="img-circle nux-profile-avatar" alt="Foto">
                             </a>
-                        </center><br>
-                        <ul class="list-group list-group-unbordered">
+                            <div class="nux-profile-name">{$d['fullname']}</div>
+                            <div class="nux-profile-sub">{$d['user_type']}</div>
+                        </div>
+                        <div class="nux-profile-meta">
+                            <span><i data-lucide="at-sign"></i>{$d['username']}</span>
+                            {if $d['phone'] neq ''}<span><i data-lucide="phone"></i>{$d['phone']}</span>{/if}
+                            {if $d['email'] neq ''}<span><i data-lucide="mail"></i>{$d['email']}</span>{/if}
+                        </div>
+                        <ul class="list-group list-group-unbordered nux-profile-contacts">
                             <li class="list-group-item">
-                                <b>{Lang::T('Username')}</b> <span class="pull-right">{$d['username']}</span>
+                                <b><i data-lucide="map-pin"></i>{Lang::T('City')}</b> <span class="pull-right">{$d['city']}</span>
                             </li>
                             <li class="list-group-item">
-                                <b>{Lang::T('Phone Number')}</b> <span class="pull-right">{$d['phone']}</span>
+                                <b><i data-lucide="map-pinned"></i>{Lang::T('Sub District')}</b> <span class="pull-right">{$d['subdistrict']}</span>
                             </li>
                             <li class="list-group-item">
-                                <b>{Lang::T('Email')}</b> <span class="pull-right">{$d['email']}</span>
+                                <b><i data-lucide="landmark"></i>{Lang::T('Ward')}</b> <span class="pull-right">{$d['ward']}</span>
                             </li>
                             <li class="list-group-item">
-                                <b>{Lang::T('City')}</b> <span class="pull-right">{$d['city']}</span>
-                            </li>
-                            <li class="list-group-item">
-                                <b>{Lang::T('Sub District')}</b> <span class="pull-right">{$d['subdistrict']}</span>
-                            </li>
-                            <li class="list-group-item">
-                                <b>{Lang::T('Ward')}</b> <span class="pull-right">{$d['ward']}</span>
-                            </li>
-                            <li class="list-group-item">
-                                <b>{Lang::T('User Type')}</b> <span class="pull-right">{$d['user_type']}</span>
+                                <b><i data-lucide="history"></i>{Lang::T('Last Login')}</b> <span class="pull-right">{if $d['last_login']}{Lang::dateTimeFormat($d['last_login'])}{else}&mdash;{/if}</span>
                             </li>
                         </ul>
                     </div>
-                    <div class="panel-footer">
-                        <center><a href="{Text::url('settings/users-edit/', $d['id'])}"
-                                class="btn btn-info btn-block">{Lang::T('Edit')}</a>
-                            <a href="{Text::url('settings/users')}" class="btn btn-link btn-block">{Lang::T('Cancel')}</a>
-                        </center>
+                    <div class="panel-footer nux-card-footer">
+                        <div class="nux-form-actions">
+                            <a href="{Text::url('settings/users-edit/', $d['id'])}"
+                                class="btn btn-primary">{Lang::T('Edit')}</a>
+                            <a href="{Text::url('settings/users')}" class="btn btn-default">{Lang::T('Cancel')}</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -51,7 +49,7 @@
                     <div class="panel panel-success">
                         <div class="panel-heading">Agent - {$agent['fullname']}</div>
                         <div class="panel-body">
-                            <ul class="list-group list-group-unbordered">
+                            <ul class="list-group list-group-unbordered nux-profile-contacts">
                                 <li class="list-group-item">
                                     <b>{Lang::T('Phone Number')}</b> <span class="pull-right"><a
                                             href="tel:{$agent['phone']}">{$agent['phone']}</a></span>

@@ -513,3 +513,19 @@
         restoreAllLocked: restoreAllLocked
     };
 })();
+
+/* Avatar upload preview: when a photo is chosen via the clickable profile
+   avatar, swap it into the avatar immediately (display only; the file is
+   still submitted with the enclosing form as before). */
+(function () {
+    'use strict';
+    document.addEventListener('change', function (e) {
+        var input = e.target && e.target.closest ? e.target.closest('.nux-avatar-input') : null;
+        if (!input || !input.files || !input.files[0]) { return; }
+        var scope = input.closest('.nux-profile-head');
+        var img = scope ? scope.querySelector('.nux-avatar-upload img, .nux-profile-avatar') : null;
+        if (img) {
+            img.src = URL.createObjectURL(input.files[0]);
+        }
+    });
+})();

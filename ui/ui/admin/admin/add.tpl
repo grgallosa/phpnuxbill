@@ -17,7 +17,7 @@
                     <div class="form-group">
                         <label class="col-md-3 control-label">{Lang::T('Phone')}</label>
                         <div class="col-md-9">
-                            <input type="number" class="form-control" id="phone" name="phone">
+                            <input type="tel" class="form-control" id="phone" name="phone">
                         </div>
                     </div>
                     <div class="form-group">
@@ -100,9 +100,15 @@
             </div>
         </div>
     </div>
-    <div class="form-group text-center">
-        <button class="btn btn-primary" onclick="return ask(this, 'Continue the process of adding Admin?')" type="submit">{Lang::T('Save Changes')}</button>
-        Or <a href="{Text::url('settings/users')}">{Lang::T('Cancel')}</a>
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="form-group">
+                <div class="nux-form-actions">
+                    <button class="btn btn-primary" onclick="return ask(this, 'Continue the process of adding Admin?')" type="submit">{Lang::T('Save Changes')}</button>
+                    <a href="{Text::url('settings/users')}" class="btn btn-default">{Lang::T('Cancel')}</a>
+                </div>
+            </div>
+        </div>
     </div>
 </form>
 {literal}

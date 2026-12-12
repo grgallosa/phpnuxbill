@@ -27,65 +27,25 @@
 
 
 
-body .main-header .navbar .navbar-custom-menu .navbar-nav > li:hover,
-body .main-header .navbar .navbar-custom-menu .navbar-nav > li > a.toggle-container,
-body .main-header .navbar .navbar-custom-menu .navbar-nav > li > a.toggle-container:hover,
-body .main-header .navbar .navbar-custom-menu .navbar-nav > li > a.toggle-container:focus,
-body .main-header .navbar .navbar-custom-menu .navbar-nav > li > a.toggle-container:active {
+body .main-header .navbar .navbar-custom-menu .navbar-nav > li:hover {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 
-.main-header .sidebar-toggle:hover .lucide,
-.main-header .navbar-custom-menu > .navbar-nav > li > a:hover .lucide { opacity: .7; }
+.main-header .sidebar-toggle:hover .lucide { opacity: .7; }
 
-/* dark mode toggle: subtle button look */
-.main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container {
-  width: 36px; height: 36px;
-  margin: 7px 6px; padding: 0;
-  justify-content: center;
-  border-radius: 8px;
-  border: 2px solid rgba(148, 163, 184, .35);
-  background: rgba(148, 163, 184, .12) !important;
-  box-shadow: none;
-}
-
-/* hover: only the border gets a little stronger, the background stays the same */
-.main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container:hover,
-.main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container:focus {
-  border-color: rgba(148, 163, 184, .6);
-  background: rgba(148, 163, 184, .12) !important;
-}
-
-/* dark mode */
-body.dark-mode .main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container {
-  border-color: rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .06) !important;
-}
-body.dark-mode .main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container:hover {
-  border-color: rgba(255, 255, 255, .32);
-}
-
-/* center the toggle button and its icon */
-.main-header .navbar-custom-menu > .navbar-nav > li > a.toggle-container {
-  display: flex; align-items: center; justify-content: center;
-  margin: 7px 6px; padding: 0; line-height: 0;
-}
+/* Dark-mode toggle styling lives in theme.css (.toggle-container ghost
+   icon-button, matched to .nux-header-search / .sidebar-toggle). The old
+   bordered-box rules that used to live here were removed so the toggle
+   matches the rest of the header design. */
 .main-header .toggle-icon {
   display: flex; align-items: center; justify-content: center;
   margin: 0; padding: 0; line-height: 0; width: auto; height: auto;
 }
 .main-header .toggle-icon .lucide { display: block; margin: 0; }
 
-/* sidebar button: no background on hover, focus, or click */
-body .main-header .navbar .sidebar-toggle,
-body .main-header .navbar .sidebar-toggle:hover,
-body .main-header .navbar .sidebar-toggle:focus,
-body .main-header .navbar .sidebar-toggle:active {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
+/* Sidebar-toggle hover treatment lives in theme.css (same ghost-box style
+   as search/dark-mode/profile controls); the old forced-transparent rules
+   that lived here were removed for consistency. */
