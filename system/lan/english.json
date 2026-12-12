@@ -773,5 +773,7 @@
     "Mins": "Mins",
     "Hrs": "Hrs",
     "Months": "Months",
-    "Period": "Period"
+    "Period": "Period",
+    "Cron_has_not_run_for_over_1_hour__Please_check_your_setup_": "Cron has not run for over 1 hour. Please check your setup.",
+    "Routers_Offline": "Routers Offline"
 }
